@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamesh S — Java Backend Engineer</title>
+    <meta
+      name="description"
+      content="Kamesh S — Java backend engineer specializing in Spring Boot, secure REST APIs, and scalable system design. Building toward SDE-1 roles at product companies."
+    />
+
+    <!--
+    NOTE ON TAILWIND SETUP:
+    This page uses the Tailwind CDN script for zero-build convenience —
+    fine for prototyping, but not recommended for a production deploy
+    since it ships the full JIT compiler to the browser. For production,
+    replace the script tag below with a proper Tailwind CLI/PostCSS build
+    (npx tailwindcss -i input.css -o output.css --minify) and link the
+    compiled CSS instead. See https://tailwindcss.com/docs/installation.
+    All IDE-theme styling (colors, fonts, components, animation) lives in
+    styles.css as plain CSS, so the design still renders correctly even
+    if this CDN script is blocked, slow, or removed — Tailwind here is
+    only used for responsive layout utilities (grid/flex/spacing).
+  -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              base: "#0d1117",
+              surface: "#161b22",
+              surface2: "#1c2128",
+              border: "#30363d",
+              text: "#e6edf3",
+              muted: "#8b949e",
+              accentBlue: "#79c0ff",
+              accentGreen: "#7ee787",
+              accentOrange: "#ffa657",
+              accentPink: "#d2a8ff",
+            },
+            fontFamily: {
+              mono: ["JetBrains Mono", "monospace"],
+              body: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Google Fonts: JetBrains Mono (display/code identity) + Inter (body readability) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom design layer: IDE-theme tokens, components, motion, fallback layout -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-base text-text font-body antialiased">
+    <!-- Skip link for keyboard / screen reader users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ============ NAV ============ -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 border-b border-border bg-base/90 backdrop-blur-sm"
+    >
+      <nav
+        class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between"
+        aria-label="Primary"
+      >
+        <a
+          href="#hero"
+          class="font-mono font-semibold text-sm sm:text-base text-text hover:text-accentBlue transition-colors"
+        >
+          <span class="text-accentGreen">~/</span>kamesh<span
+            class="text-accentOrange"
+            >.dev</span
+          >
+        </a>
+
+        <!-- Desktop links -->
+        <ul
+          class="hidden md:flex items-center gap-8 font-mono text-sm text-muted"
+        >
+          <li><a href="#about" class="nav-link">about</a></li>
+          <li><a href="#projects" class="nav-link">projects</a></li>
+          <li><a href="#skills" class="nav-link">skills</a></li>
+          <li><a href="#testimonials" class="nav-link">notes</a></li>
+          <li>
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-accentGreen/40 text-accentGreen hover:bg-accentGreen/10 transition-colors"
+            >
+              contact()
+            </a>
+          </li>
+        </ul>
+
+        <!-- Mobile menu button -->
+        <button
+          id="menuBtn"
+          class="md:hidden text-text p-2 -mr-2"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+          aria-label="Open menu"
+        >
+          <svg
+            id="menuIconOpen"
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+          <svg
+            id="menuIconClose"
+            class="w-6 h-6 hidden"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Mobile menu panel -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden border-t border-border bg-base"
+      >
+        <ul class="flex flex-col font-mono text-sm">
+          <li><a href="#about" class="mobile-nav-link">about</a></li>
+          <li><a href="#projects" class="mobile-nav-link">projects</a></li>
+          <li><a href="#skills" class="mobile-nav-link">skills</a></li>
+          <li><a href="#testimonials" class="mobile-nav-link">notes</a></li>
+          <li>
+            <a href="#contact" class="mobile-nav-link text-accentGreen"
+              >contact()</a
+            >
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ============ HERO ============ -->
+      <section
+        id="hero"
+        class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 px-5 sm:px-8 overflow-hidden"
+      >
+        <!-- ambient background grid, purely decorative -->
+        <div
+          class="absolute inset-0 -z-10 bg-grid opacity-[0.07]"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center"
+        >
+          <!-- Left: greeting + value prop + CTA -->
+          <div>
+            <p
+              class="font-mono text-accentGreen text-sm mb-4 flex items-center gap-2"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-accentGreen inline-block status-dot"
+              ></span>
+              open to SDE-1 roles
+            </p>
+
+            <h1
+              class="font-mono font-bold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] tracking-tight text-text"
+            >
+              Hi, I'm Kamesh.<br />
+              I build backend systems<br class="hidden sm:block" />
+              that <span class="text-accentBlue">don't fall over</span>.
+            </h1>
+
+            <p
+              class="mt-6 text-base sm:text-lg text-muted max-w-lg leading-relaxed"
+            >
+              Java backend engineer focused on Spring Boot, secure APIs, and
+              data models that hold up under real usage — not just demo
+              conditions. Currently sharpening for product-company SDE-1 roles,
+              Zoho first on the list.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#contact" class="cta-primary">
+                Get in touch
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </a>
+              <a href="#projects" class="cta-secondary">View projects</a>
+              <!--
+              Resume download. Update the href to point at your actual PDF
+              file once it's added alongside index.html (e.g. "resume.pdf").
+              The `download` attribute suggests a filename for the saved
+              file and prompts a direct download instead of navigating to
+              the PDF in-browser.
+            -->
+              <a
+                href="resume.pdf"
+                download="./Kamesh_S_Backend_Dev.pdf"
+                class="cta-ghost"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"
+                  />
+                </svg>
+                Download résumé
+              </a>
+            </div>
+
+            <!-- quick stats, kept short and factual -->
+            <dl class="mt-10 grid grid-cols-3 gap-6 max-w-md font-mono">
+              <div>
+                <dt class="text-2xl font-bold text-accentOrange">3</dt>
+                <dd class="text-xs text-muted mt-1">
+                  full-stack builds shipped
+                </dd>
+              </div>
+              <div>
+                <dt class="text-2xl font-bold text-accentOrange">10+</dt>
+                <dd class="text-xs text-muted mt-1">DSA patterns drilled</dd>
+              </div>
+              <div>
+                <dt class="text-2xl font-bold text-accentOrange">1</dt>
+                <dd class="text-xs text-muted mt-1">target: Zoho Corp</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right: signature element — mock IDE window with typing bio -->
+          <div class="relative">
+            <div
+              class="ide-window"
+              role="img"
+              aria-label="Code editor window animating a short biography comment, which is also provided as plain text below for screen readers."
+            >
+              <!-- title bar -->
+              <div class="ide-titlebar">
+                <span class="dot bg-[#ff5f56]"></span>
+                <span class="dot bg-[#ffbd2e]"></span>
+                <span class="dot bg-[#27c93f]"></span>
+                <span class="ml-3 font-mono text-xs text-muted"
+                  >Kamesh.java</span
+                >
+              </div>
+              <!-- tabs -->
+              <div class="ide-tabs">
+                <span class="ide-tab ide-tab-active">Kamesh.java</span>
+                <span class="ide-tab">pom.xml</span>
+                <span class="ide-tab">README.md</span>
+              </div>
+              <!-- code body -->
+              <div
+                class="ide-body font-mono text-[13px] sm:text-sm leading-relaxed"
+              >
+                <pre><code><span class="ln">1</span><span class="kw">public class</span> <span class="cls">Kamesh</span> <span class="kw">implements</span> <span class="cls">BackendEngineer</span> {
+<span class="ln">2</span>
+<span class="ln">3</span>    <span class="cmt">/*</span>
+<span class="ln">4</span><span class="cmt" id="typedBio">     * </span><span class="caret" id="caret">|</span>
+<span class="ln">5</span><span class="cmt">     */</span>
+<span class="ln">6</span>
+<span class="ln">7</span>    <span class="kw">private final</span> <span class="cls">String</span> stack = <span class="str">"Java, Spring Boot, MySQL, Docker"</span>;
+<span class="ln">8</span>    <span class="kw">private final</span> <span class="cls">String</span> based = <span class="str">"Coimbatore, India"</span>;
+<span class="ln">9</span>
+<span class="ln">10</span>   <span class="annotation">@Override</span>
+<span class="ln">11</span>   <span class="kw">public void</span> <span class="fn">shipReliableCode</span>() { ... }
+<span class="ln">12</span> }</code></pre>
+              </div>
+            </div>
+            <!-- screen-reader-only static version of the typed bio, since the animation is decorative -->
+            <p class="sr-only">
+              Backend developer who likes systems that hold up under real-world
+              load. Based in Coimbatore, India. Currently prepping for SDE-1
+              interviews at product companies.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section
+        id="about"
+        class="py-20 sm:py-28 px-5 sm:px-8 border-t border-border"
+      >
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-12">
+          <div>
+            <p class="section-eyebrow">// about</p>
+            <h2 class="section-heading">
+              From freelance apps<br />to backend fundamentals
+            </h2>
+          </div>
+
+          <div class="space-y-5 text-muted leading-relaxed">
+            <p>
+              I started out building things people would actually pay for — a
+              React Native app for a painting contractor who needed to track
+              labour, invoices, and UPI payments without a spreadsheet falling
+              apart on him. That project,
+              <strong class="text-text">PaintPro</strong>, taught me that good
+              software is mostly about respecting the person who has to use it
+              every day, not the cleverness of the code underneath.
+            </p>
+            <p>
+              Since then I've moved deliberately toward backend engineering —
+              Java, Spring Boot, JWT-based security, JPA/Hibernate, and the kind
+              of database design that doesn't collapse the first time two people
+              edit the same row. I hold a BCA from Park's College, Tirupur, but
+              most of what I rely on day-to-day came from building full systems
+              end-to-end and breaking them in a Windows dev environment until
+              they stopped breaking.
+            </p>
+            <p>
+              Right now I'm in an intensive prep cycle: structured DSA practice
+              in Java, a self-taught LLD and design-patterns curriculum, and
+              three portfolio-grade backend projects built to interview
+              standard. <strong class="text-text">Zoho</strong> is the company
+              at the top of my list — Indian-built, product-first, and the kind
+              of engineering culture I want to be inside of.
+            </p>
+
+            <!-- human-centric detail, kept brief and not overstated -->
+            <p class="pt-2 border-t border-border/60 text-sm">
+              Outside of backend work, I follow the Indian markets and tinker
+              with personal-finance content on the side — different muscle, same
+              instinct: understand the system before you trust it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS — styled as pom.xml dependencies ============ -->
+      <section
+        id="skills"
+        class="py-20 sm:py-28 px-5 sm:px-8 border-t border-border bg-surface/40"
+      >
+        <div class="max-w-6xl mx-auto">
+          <p class="section-eyebrow">// dependencies</p>
+          <h2 class="section-heading mb-10">What's in the build</h2>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- core stack -->
+            <div class="ide-window">
+              <div class="ide-titlebar">
+                <span class="dot bg-[#ff5f56]"></span>
+                <span class="dot bg-[#ffbd2e]"></span>
+                <span class="dot bg-[#27c93f]"></span>
+                <span class="ml-3 font-mono text-xs text-muted"
+                  >pom.xml — core</span
+                >
+              </div>
+              <div class="ide-body font-mono text-[13px] leading-relaxed">
+                <pre><code><span class="tag">&lt;dependencies&gt;</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">java</span><span class="tag">&lt;/dependency&gt;</span>          <span class="cmt">// 8+, daily driver</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">spring-boot</span><span class="tag">&lt;/dependency&gt;</span>   <span class="cmt">// REST APIs, DI, config</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">spring-security</span><span class="tag">&lt;/dependency&gt;</span><span class="cmt"> // JWT auth, RBAC</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">hibernate-jpa</span><span class="tag">&lt;/dependency&gt;</span>  <span class="cmt">// ORM, entity design</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">mysql</span><span class="tag">&lt;/dependency&gt;</span>         <span class="cmt">// primary datastore</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">flyway</span><span class="tag">&lt;/dependency&gt;</span>        <span class="cmt">// schema migrations</span>
+<span class="tag">&lt;/dependencies&gt;</span></code></pre>
+              </div>
+            </div>
+
+            <!-- supporting tools -->
+            <div class="ide-window">
+              <div class="ide-titlebar">
+                <span class="dot bg-[#ff5f56]"></span>
+                <span class="dot bg-[#ffbd2e]"></span>
+                <span class="dot bg-[#27c93f]"></span>
+                <span class="ml-3 font-mono text-xs text-muted"
+                  >pom.xml — tooling &amp; extras</span
+                >
+              </div>
+              <div class="ide-body font-mono text-[13px] leading-relaxed">
+                <pre><code><span class="tag">&lt;dependencies&gt;</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">mongodb</span><span class="tag">&lt;/dependency&gt;</span>       <span class="cmt">// document store, side projects</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">docker</span><span class="tag">&lt;/dependency&gt;</span>        <span class="cmt">// containerized builds</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">junit5-mockito</span><span class="tag">&lt;/dependency&gt;</span> <span class="cmt">// testing</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">git</span><span class="tag">&lt;/dependency&gt;</span>           <span class="cmt">// version control</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">react-native</span><span class="tag">&lt;/dependency&gt;</span>  <span class="cmt">// mobile, freelance work</span>
+  <span class="tag">&lt;dependency&gt;</span><span class="str">supabase</span><span class="tag">&lt;/dependency&gt;</span>      <span class="cmt">// BaaS, freelance work</span>
+<span class="tag">&lt;/dependencies&gt;</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section
+        id="projects"
+        class="py-20 sm:py-28 px-5 sm:px-8 border-t border-border"
+      >
+        <div class="max-w-6xl mx-auto">
+          <p class="section-eyebrow">// projects</p>
+          <h2 class="section-heading mb-4">
+            Three systems, three different problems
+          </h2>
+          <p class="text-muted max-w-2xl mb-14">
+            Each one was built end-to-end — schema design, auth, business logic,
+            and the unglamorous parts like migrations and environment setup.
+          </p>
+
+          <div class="space-y-8">
+            <!-- PROJECT 1: TalentForge -->
+            <article class="project-card">
+              <div class="project-card-head">
+                <div>
+                  <p class="font-mono text-xs text-accentGreen mb-1">
+                    $ git log --oneline -1
+                  </p>
+                  <h3 class="text-xl sm:text-2xl font-mono font-bold text-text">
+                    TalentForge
+                  </h3>
+                  <p class="text-muted text-sm mt-1">
+                    Full-stack Applicant Tracking System
+                  </p>
+                </div>
+                <span class="status-pill">production-style build</span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-6 mt-6">
+                <div>
+                  <h4 class="label-heading text-accentOrange">Problem</h4>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Small hiring teams juggle job postings, applicant pipelines,
+                    and access control across spreadsheets and email threads,
+                    with no single source of truth for who applied to what, and
+                    who's allowed to see it.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="label-heading text-accentOrange">
+                    My contribution
+                  </h4>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Designed and built the full system solo: Spring Boot REST
+                    API with JWT auth, role-based access (admin / recruiter /
+                    applicant), job-posting CRUD, and an application-lifecycle
+                    state machine, paired with a React frontend.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="tech-chip">Spring Boot</span>
+                <span class="tech-chip">Spring Security / JWT</span>
+                <span class="tech-chip">React</span>
+                <span class="tech-chip">MySQL</span>
+                <span class="tech-chip">Role-Based Access Control</span>
+              </div>
+
+              <div
+                class="mt-6 pt-5 border-t border-border/60 flex items-start gap-2"
+              >
+                <span class="font-mono text-accentGreen text-sm">impact →</span>
+                <p class="text-sm text-text">
+                  Replaced a manual, spreadsheet-driven hiring flow with one
+                  auditable system — every application's status is tracked
+                  through a defined lifecycle instead of living in someone's
+                  inbox.
+                </p>
+              </div>
+            </article>
+
+            <!-- PROJECT 2: Student Result Management System -->
+            <article class="project-card">
+              <div class="project-card-head">
+                <div>
+                  <p class="font-mono text-xs text-accentGreen mb-1">
+                    $ git log --oneline -1
+                  </p>
+                  <h3 class="text-xl sm:text-2xl font-mono font-bold text-text">
+                    Student Result Management System
+                  </h3>
+                  <p class="text-muted text-sm mt-1">
+                    Secure REST API, built over a structured 4-week sprint
+                  </p>
+                </div>
+                <span class="status-pill">portfolio flagship</span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-6 mt-6">
+                <div>
+                  <h4 class="label-heading text-accentOrange">Problem</h4>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Academic result records need strict access control (students
+                    see only their own data, staff see their cohort, admins see
+                    everything), versioned schema changes, and documentation a
+                    real team could onboard onto.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="label-heading text-accentOrange">
+                    My contribution
+                  </h4>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Built the API from scratch on Spring Boot 3.2: JWT-secured
+                    endpoints, JPA/Hibernate entity design, Flyway-managed
+                    migrations, Swagger/OpenAPI documentation, and a JUnit 5 +
+                    Mockito test suite covering the core service layer.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="tech-chip">Spring Boot 3.2</span>
+                <span class="tech-chip">JWT Security</span>
+                <span class="tech-chip">JPA / Hibernate</span>
+                <span class="tech-chip">MySQL</span>
+                <span class="tech-chip">Flyway</span>
+                <span class="tech-chip">Swagger / OpenAPI</span>
+                <span class="tech-chip">JUnit 5 + Mockito</span>
+              </div>
+
+              <div
+                class="mt-6 pt-5 border-t border-border/60 flex items-start gap-2"
+              >
+                <span class="font-mono text-accentGreen text-sm">impact →</span>
+                <p class="text-sm text-text">
+                  Delivered a fully documented, test-covered API with versioned
+                  database migrations — the kind of foundation a real
+                  engineering team could extend without guesswork.
+                </p>
+              </div>
+            </article>
+
+            <!-- PROJECT 3: Multi-tenant SaaS Billing System -->
+            <article class="project-card">
+              <div class="project-card-head">
+                <div>
+                  <p class="font-mono text-xs text-accentGreen mb-1">
+                    $ git log --oneline -1
+                  </p>
+                  <h3 class="text-xl sm:text-2xl font-mono font-bold text-text">
+                    Multi-Tenant SaaS Billing System
+                  </h3>
+                  <p class="text-muted text-sm mt-1">
+                    Spring Boot + PostgreSQL system design exercise
+                  </p>
+                </div>
+                <span class="status-pill">system design</span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-6 mt-6">
+                <div>
+                  <h4 class="label-heading text-accentOrange">Problem</h4>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">
+                    A SaaS product serving multiple organizations needs strict
+                    tenant data isolation and a billing model that can evolve —
+                    without each schema change risking cross-tenant data leaks.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="label-heading text-accentOrange">
+                    My contribution
+                  </h4>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Designed the multi-tenant data model and UML class structure
+                    from the ground up, implemented core billing entities in
+                    Spring Boot against PostgreSQL, and set up Flyway migrations
+                    to evolve the schema safely across tenants.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-2">
+                <span class="tech-chip">Spring Boot</span>
+                <span class="tech-chip">PostgreSQL</span>
+                <span class="tech-chip">Multi-Tenancy</span>
+                <span class="tech-chip">UML / System Design</span>
+                <span class="tech-chip">Flyway</span>
+              </div>
+
+              <div
+                class="mt-6 pt-5 border-t border-border/60 flex items-start gap-2"
+              >
+                <span class="font-mono text-accentGreen text-sm">impact →</span>
+                <p class="text-sm text-text">
+                  Produced a tenant-isolated data model and migration strategy
+                  as a deliberate system-design exercise — the same category of
+                  problem product companies solve at scale.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TESTIMONIALS / SOCIAL PROOF ============ -->
+      <section
+        id="testimonials"
+        class="py-20 sm:py-28 px-5 sm:px-8 border-t border-border bg-surface/40"
+      >
+        <div class="max-w-6xl mx-auto">
+          <p class="section-eyebrow">// notes</p>
+          <h2 class="section-heading mb-4">
+            What people say after working together
+          </h2>
+          <p class="text-muted max-w-2xl mb-12">
+            Placeholder quotes — swap these for real feedback from clients,
+            collaborators, or mentors once available.
+          </p>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <blockquote class="testimonial-card">
+              <p class="font-mono text-accentGreen text-2xl leading-none mb-3">
+                &ldquo;
+              </p>
+              <p class="text-sm text-muted leading-relaxed mb-5">
+                Placeholder: describe the working relationship, the problem
+                Kamesh solved, and the outcome — specific enough that a stranger
+                would believe it.
+              </p>
+              <footer class="flex items-center gap-3">
+                <div class="avatar-placeholder" aria-hidden="true">??</div>
+                <div>
+                  <p class="text-sm font-semibold text-text">Client Name</p>
+                  <p class="text-xs text-muted">Role, Company</p>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="testimonial-card">
+              <p class="font-mono text-accentGreen text-2xl leading-none mb-3">
+                &ldquo;
+              </p>
+              <p class="text-sm text-muted leading-relaxed mb-5">
+                Placeholder: a second quote focused on a different strength —
+                communication, reliability, or technical depth.
+              </p>
+              <footer class="flex items-center gap-3">
+                <div class="avatar-placeholder" aria-hidden="true">??</div>
+                <div>
+                  <p class="text-sm font-semibold text-text">
+                    Collaborator Name
+                  </p>
+                  <p class="text-xs text-muted">Role, Company</p>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="testimonial-card">
+              <p class="font-mono text-accentGreen text-2xl leading-none mb-3">
+                &ldquo;
+              </p>
+              <p class="text-sm text-muted leading-relaxed mb-5">
+                Placeholder: a third quote — perhaps from a mentor or peer
+                reviewer speaking to growth or learning speed.
+              </p>
+              <footer class="flex items-center gap-3">
+                <div class="avatar-placeholder" aria-hidden="true">??</div>
+                <div>
+                  <p class="text-sm font-semibold text-text">Mentor Name</p>
+                  <p class="text-xs text-muted">Role, Company</p>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section
+        id="contact"
+        class="py-20 sm:py-28 px-5 sm:px-8 border-t border-border"
+      >
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-12">
+          <div>
+            <p class="section-eyebrow">// contact</p>
+            <h2 class="section-heading">Let's talk</h2>
+            <p class="text-muted mt-4 leading-relaxed max-w-md">
+              Open to SDE-1 backend roles, freelance full-stack work, and
+              conversations about anything Java, Spring, or system design. I
+              read everything that comes through here.
+            </p>
+
+            <div class="mt-8 space-y-3 font-mono text-sm">
+              <a href="mailto:hello@kamesh.dev" class="contact-link">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+                hello@kamesh.dev
+              </a>
+              <a
+                href="https://linkedin.com/in/kamesh"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.47v6.27zM5.34 7.43a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45z"
+                  />
+                </svg>
+                linkedin.com/in/kamesh
+              </a>
+              <a
+                href="https://github.com/kamesh"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-1.04-.01-1.88-2.78.51-3.5-.68-3.72-1.3-.13-.32-.68-1.3-1.16-1.57-.4-.21-.97-.74-.01-.76.9-.01 1.54.83 1.75 1.18 1.03 1.73 2.66 1.24 3.31.95.1-.75.41-1.24.74-1.53-2.6-.3-5.32-1.3-5.32-5.77 0-1.27.46-2.32 1.21-3.13-.12-.3-.53-1.5.12-3.12 0 0 .99-.31 3.24 1.19a11.2 11.2 0 016 0c2.24-1.5 3.23-1.19 3.23-1.19.66 1.62.25 2.82.12 3.12.76.81 1.21 1.85 1.21 3.13 0 4.48-2.73 5.47-5.33 5.76.42.36.78 1.07.78 2.17 0 1.57-.01 2.84-.01 3.23 0 .26.18.58.69.48A10.02 10.02 0 0022 12c0-5.52-4.48-10-10-10z"
+                  />
+                </svg>
+                github.com/kamesh
+              </a>
+              <a
+                href="resume.pdf"
+                download="Kamesh-M-Resume.pdf"
+                class="contact-link"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"
+                  />
+                </svg>
+                Download résumé (PDF)
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact form -->
+          <form id="contactForm" class="ide-window" novalidate>
+            <div class="ide-titlebar">
+              <span class="dot bg-[#ff5f56]"></span>
+              <span class="dot bg-[#ffbd2e]"></span>
+              <span class="dot bg-[#27c93f]"></span>
+              <span class="ml-3 font-mono text-xs text-muted"
+                >SendMessage.java</span
+              >
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-5">
+              <div>
+                <label for="name" class="form-label">name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  class="form-input"
+                  placeholder="Your name"
+                  aria-describedby="nameError"
+                />
+                <p id="nameError" class="form-error hidden" role="alert">
+                  Please enter your name.
+                </p>
+              </div>
+
+              <div>
+                <label for="email" class="form-label">email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  class="form-input"
+                  placeholder="you@company.com"
+                  aria-describedby="emailError"
+                />
+                <p id="emailError" class="form-error hidden" role="alert">
+                  Please enter a valid email address.
+                </p>
+              </div>
+
+              <div>
+                <label for="message" class="form-label">message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  class="form-input resize-none"
+                  placeholder="What are you working on?"
+                  aria-describedby="messageError"
+                ></textarea>
+                <p id="messageError" class="form-error hidden" role="alert">
+                  Please enter a message.
+                </p>
+              </div>
+
+              <button type="submit" class="cta-primary w-full justify-center">
+                <span id="submitText">Send message</span>
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  />
+                </svg>
+              </button>
+
+              <!-- live region for success/error status, announced to screen readers -->
+              <p
+                id="formStatus"
+                class="text-sm font-mono text-center"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="border-t border-border py-8 px-5 sm:px-8">
+      <div
+        class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-muted"
+      >
+        <p>
+          © <span id="year"></span> Kamesh S. Built with intent, not a template.
+        </p>
+        <p>Coimbatore, Tamil Nadu, India</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,480 @@
+/* ==========================================================================
+   styles.css
+   Custom design layer on top of Tailwind utility classes.
+   Tailwind handles layout/spacing/responsiveness; this file defines the
+   IDE-theme tokens, components (windows, cards, form, chips) and motion.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   FALLBACK LAYOUT
+   This site loads Tailwind from a CDN for utility classes (grid, flex,
+   spacing, responsive breakpoints). If that CDN script is ever slow,
+   blocked by a network policy, or removed, the rules below give the page
+   a sane base layout instead of collapsing into an unstyled vertical
+   stack. These are intentionally generic (not theme-specific) and are
+   safely overridden by Tailwind's utility classes once they load.
+   -------------------------------------------------------------------------- */
+body {
+  margin: 0;
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+}
+main section {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+  box-sizing: border-box;
+}
+#hero .grid,
+#about .grid,
+#contact .grid {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 1024px) {
+  #hero .grid { grid-template-columns: 1.1fr 1fr; align-items: center; }
+  #about .grid { grid-template-columns: 0.9fr 1.1fr; }
+  #contact .grid { grid-template-columns: 0.9fr 1.1fr; }
+}
+#skills .grid,
+#testimonials .grid {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  #skills .grid { grid-template-columns: 1fr 1fr; }
+  #testimonials .grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+img, svg { max-width: 100%; }
+* { box-sizing: border-box; }
+
+/* Tailwind's `hidden` utility class, defined here as a fallback in case
+   the CDN script hasn't loaded yet — prevents form errors and the
+   mobile menu's close-icon/panel from showing by default. Note: the
+   desktop nav links also use `hidden md:flex` and will only appear at
+   desktop widths once Tailwind's CDN script finishes loading; the logo
+   link, hero CTAs, and all page content remain fully usable regardless. */
+.hidden { display: none; }
+
+/* Icons inside contact links and buttons need an explicit pixel size as
+   a fallback — without Tailwind's w-4/h-4 utilities, an inline SVG with
+   no intrinsic size can render at a very large default size in some
+   browsers/renderers. */
+.contact-link svg,
+.cta-primary svg,
+.cta-secondary svg,
+.cta-ghost svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* -------------------- Accessibility: skip link -------------------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #79c0ff;
+  color: #0d1117;
+  padding: 0.5rem 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  font-weight: 600;
+  z-index: 100;
+  border-radius: 0 0 6px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* -------------------- Visible keyboard focus everywhere -------------------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #79c0ff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* -------------------- Decorative background grid (hero) -------------------- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, #79c0ff 1px, transparent 1px),
+    linear-gradient(to bottom, #79c0ff 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 80%);
+}
+
+/* -------------------- Nav links -------------------- */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.15s ease;
+}
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: #e6edf3;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background: #ffa657;
+  transition: width 0.2s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid #30363d;
+  color: #8b949e;
+}
+.mobile-nav-link:hover,
+.mobile-nav-link:focus-visible {
+  color: #e6edf3;
+  background: #161b22;
+}
+
+/* -------------------- Status dot pulse (hero "open to work") -------------------- */
+.status-dot {
+  box-shadow: 0 0 0 0 rgba(126, 231, 135, 0.6);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%   { box-shadow: 0 0 0 0 rgba(126, 231, 135, 0.55); }
+  70%  { box-shadow: 0 0 0 6px rgba(126, 231, 135, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(126, 231, 135, 0); }
+}
+
+/* -------------------- CTA buttons -------------------- */
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #79c0ff;
+  color: #0d1117;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.cta-primary:hover {
+  background: #a5d6ff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px -4px rgba(121, 192, 255, 0.4);
+}
+.cta-primary:active {
+  transform: translateY(0);
+}
+
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #e6edf3;
+  padding: 0.7rem 1.3rem;
+  border-radius: 6px;
+  border: 1px solid #30363d;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.cta-secondary:hover {
+  border-color: #ffa657;
+  background: #161b22;
+}
+
+.cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #ffa657;
+  padding: 0.7rem 1.3rem;
+  border-radius: 6px;
+  border: 1px dashed rgba(255, 166, 87, 0.45);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.cta-ghost:hover {
+  border-color: #ffa657;
+  border-style: solid;
+  background: rgba(255, 166, 87, 0.08);
+  transform: translateY(-1px);
+}
+.cta-ghost:active {
+  transform: translateY(0);
+}
+
+/* -------------------- Section headings -------------------- */
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  color: #8b949e;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.75rem;
+}
+.section-heading {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #e6edf3;
+}
+@media (min-width: 640px) {
+  .section-heading { font-size: 2.3rem; }
+}
+
+.label-heading {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* -------------------- IDE window (hero signature + skills + form) -------------------- */
+.ide-window {
+  background: #0a0e14;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+}
+.ide-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.65rem 0.9rem;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+}
+.ide-titlebar .dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.ide-tabs {
+  display: flex;
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+}
+.ide-tab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #8b949e;
+  padding: 0.5rem 1rem;
+  border-right: 1px solid #30363d;
+}
+.ide-tab-active {
+  color: #e6edf3;
+  background: #161b22;
+  border-top: 2px solid #79c0ff;
+  margin-top: -1px;
+}
+.ide-body {
+  padding: 1.25rem 1rem;
+  overflow-x: auto;
+}
+.ide-body pre {
+  margin: 0;
+  white-space: pre;
+}
+.ide-body .ln {
+  display: inline-block;
+  width: 1.5rem;
+  color: #4b5560;
+  user-select: none;
+}
+
+/* Java-ish syntax color tokens, used consistently across hero + skills windows */
+.kw   { color: #ff7b72; }            /* keywords: public, private, class... */
+.cls  { color: #79c0ff; }            /* class / type names */
+.str  { color: #a5d6ff; }            /* string literals */
+.cmt  { color: #8b949e; font-style: italic; } /* comments */
+.fn   { color: #d2a8ff; }            /* method names */
+.annotation { color: #e3b341; }      /* @Override etc. */
+.tag  { color: #7ee787; }            /* xml-like tags in pom.xml block */
+
+/* Typing caret for the hero bio animation */
+.caret {
+  display: inline-block;
+  color: #e6edf3;
+  font-style: normal;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* -------------------- Status pill (project cards) -------------------- */
+.status-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: #ffa657;
+  border: 1px solid rgba(255, 166, 87, 0.35);
+  background: rgba(255, 166, 87, 0.08);
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+/* -------------------- Project cards -------------------- */
+.project-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.project-card:hover {
+  border-color: #79c0ff44;
+}
+@media (min-width: 640px) {
+  .project-card { padding: 2rem; }
+}
+.project-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* -------------------- Tech chips -------------------- */
+.tech-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #e6edf3;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+}
+
+/* -------------------- Testimonial cards -------------------- */
+.testimonial-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 1.75rem;
+}
+.avatar-placeholder {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: #8b949e;
+  flex-shrink: 0;
+}
+
+/* -------------------- Contact links -------------------- */
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #8b949e;
+  transition: color 0.15s ease;
+  width: fit-content;
+}
+.contact-link:hover,
+.contact-link:focus-visible {
+  color: #79c0ff;
+}
+
+/* -------------------- Form -------------------- */
+.form-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #8b949e;
+  margin-bottom: 0.4rem;
+}
+.form-label::before {
+  content: 'String ';
+  color: #ff7b72;
+}
+.form-input {
+  width: 100%;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 0.65rem 0.85rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #e6edf3;
+  transition: border-color 0.15s ease;
+}
+.form-input::placeholder {
+  color: #4b5560;
+}
+.form-input:focus {
+  border-color: #79c0ff;
+  outline: none;
+}
+.form-input.input-error {
+  border-color: #ff7b72;
+}
+.form-error {
+  font-size: 0.78rem;
+  color: #ff7b72;
+  margin-top: 0.35rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* -------------------- Scroll-reveal (progressive enhancement) -------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------- Respect reduced motion -------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .status-dot,
+  .caret {
+    animation: none !important;
+  }
+  .reveal {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .cta-primary:hover,
+  .project-card:hover {
+    transform: none !important;
+  }
+}
+
+/* -------------------- Selection color, small detail -------------------- */
+::selection {
+  background: #79c0ff;
+  color: #0d1117;
+}
